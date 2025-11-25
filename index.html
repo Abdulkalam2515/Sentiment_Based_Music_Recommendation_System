@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoTune - Emotion Based Music</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="nav-item active">
+                <span class="material-icons-round">face</span>
+            </div>
+            <div class="nav-item">
+                <span class="material-icons-round">favorite</span>
+            </div>
+            <div class="nav-item">
+                <span class="material-icons-round">music_note</span>
+            </div>
+        </nav>
+
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="logo">EMOTUNE</div>
+                <a href="/logout" class="logout-btn">LOG OUT</a>
+            </header>
+
+            <div class="content-grid">
+                <div class="capture-section glass-panel">
+                    <h2>Capture Mood</h2>
+                    <div class="camera-container">
+                        <video id="videoElement" autoplay playsinline></video>
+                        <canvas id="canvasElement" style="display:none;"></canvas>
+                        <div class="placeholder-icon" id="cameraPlaceholder">
+                            <span class="material-icons-round"
+                                style="font-size: 64px; color: rgba(255,255,255,0.5);">camera_alt</span>
+                        </div>
+                    </div>
+
+                    <div class="controls">
+                        <button id="startCameraBtn" class="action-btn">
+                            <span class="material-icons-round">videocam</span>
+                            Start Camera
+                        </button>
+                        <button id="captureBtn" class="action-btn primary" disabled>
+                            <span class="material-icons-round">camera</span>
+                            Capture
+                        </button>
+                        <div class="upload-wrapper">
+                            <input type="file" id="imageUpload" accept="image/*" hidden>
+                            <button id="uploadBtn" class="action-btn secondary">
+                                <span class="material-icons-round">cloud_upload</span>
+                                Upload Image
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-section glass-panel">
+                    <h2>Predicted Emotion</h2>
+                    <div class="emotion-display">
+                        <span id="detectedEmotion" class="emotion-text">Waiting...</span>
+                        <div class="confidence-bar">
+                            <div id="confidenceLevel" class="confidence-fill" style="width: 0%"></div>
+                        </div>
+                    </div>
+
+                    <h3>Recommended Songs</h3>
+                    <div class="playlist-container" id="playlist">
+                        <!-- Songs will be injected here -->
+                        <div class="empty-state">
+                            <p>Capture your emotion to get recommendations</p>
+                        </div>
+                    </div>
+
+                    <div class="audio-player-container" id="audioContainer" style="display: none;">
+                        <div class="now-playing-info">
+                            <span id="npTitle">Song Title</span>
+                            <span id="npArtist">Artist</span>
+                        </div>
+
+                        <!-- HTML5 Audio Player -->
+                        <audio id="audioPlayer" preload="metadata"></audio>
+
+                        <!-- Custom Audio Controls -->
+                        <div class="audio-controls">
+                            <button id="playPauseBtn" class="control-btn">
+                                <span class="material-icons-round">play_arrow</span>
+                            </button>
+
+                            <div class="progress-container">
+                                <span id="currentTime" class="time-label">0:00</span>
+                                <input type="range" id="progressBar" class="progress-bar" min="0" max="100" value="0">
+                                <span id="duration" class="time-label">0:00</span>
+                            </div>
+
+                            <div class="volume-container">
+                                <span class="material-icons-round">volume_up</span>
+                                <input type="range" id="volumeSlider" class="volume-slider" min="0" max="100"
+                                    value="100">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+
+</html>

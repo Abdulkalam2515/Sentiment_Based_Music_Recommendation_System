@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EmoTune - Login</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet">
+</head>
+
+<body class="login-body">
+    <div class="login-container glass-panel">
+        <div class="login-header">
+            <h1 class="logo">EMOTUNE</h1>
+            <p>Experience music that feels you.</p>
+        </div>
+
+        <form id="loginForm" action="/login" method="POST">
+            <div class="input-group">
+                <span class="material-icons-round">person</span>
+                <input type="text" name="username" placeholder="Username" required>
+            </div>
+            <div class="input-group">
+                <span class="material-icons-round">lock</span>
+                <input type="password" name="password" placeholder="Password" required>
+            </div>
+
+            {% if error %}
+            <div class="error-message">
+                <span class="material-icons-round">error</span>
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <button type="submit" class="action-btn primary full-width">
+                LOG IN
+            </button>
+        </form>
+    </div>
+</body>
+
+</html>
